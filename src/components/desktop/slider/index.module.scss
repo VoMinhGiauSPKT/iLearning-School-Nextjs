@@ -22,6 +22,7 @@
     position: relative;
     overflow: hidden;
     box-sizing: border-box;
+    animation: sliderFadeIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 
     .slidesTrack {
         display: flex;
@@ -90,6 +91,7 @@
                 overflow: hidden;
                 text-overflow: ellipsis;
                 word-break: break-word;
+                animation: heroFadeInUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.08s backwards;
             }
 
             .description {
@@ -119,6 +121,8 @@
                 overflow: hidden;
                 text-overflow: ellipsis;
                 word-break: break-word;
+                --fade-target-opacity: 0.8;
+                animation: heroFadeInUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.2s backwards;
             }
 
             .ctaBtn {
@@ -142,8 +146,9 @@
                 align-items: center;
                 justify-content: center;
                 text-decoration: none;
-                transition: all 0.25s ease;
+                transition: background-color 0.25s ease, transform 0.25s ease;
                 box-sizing: border-box;
+                animation: heroFadeInUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.32s backwards;
 
                 &:hover {
                     background-color: #12b48f;
@@ -208,5 +213,29 @@
                 inset: -0.6rem 0;
             }
         }
+    }
+}
+
+@keyframes sliderFadeIn {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 24px, 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes heroFadeInUp {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 30px, 0);
+    }
+
+    to {
+        opacity: var(--fade-target-opacity, 1);
+        transform: translate3d(0, 0, 0);
     }
 }

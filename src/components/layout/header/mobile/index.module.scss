@@ -82,7 +82,7 @@
             justify-content: center;
             white-space: nowrap;
             flex-shrink: 0;
-            transition: all 0.2s ease;
+            transition: opacity 0.2s ease, transform 0.2s ease;
 
             &:active {
                 opacity: 0.8;
@@ -112,7 +112,7 @@
             flex-shrink: 0;
             -webkit-appearance: none;
             appearance: none;
-            transition: all 0.2s ease;
+            transition: opacity 0.2s ease, transform 0.2s ease;
 
             svg {
                 display: block;

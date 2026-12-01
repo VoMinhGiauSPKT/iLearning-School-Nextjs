@@ -1,4 +1,5 @@
 import SectionHeader from "@/components/ui/section-header";
+import Reveal from "@/components/ui/reveal";
 import CourseList from "./course-list/index";
 import { CoursesSectionData } from "@/types/landing";
 import styles from "./index.module.scss";
@@ -14,11 +15,13 @@ export default function MobileCourses({ data }: MobileCoursesProps) {
 
     return (
         <section id="khoahoc" className={styles.mobileCoursesSection}>
-            <SectionHeader
-                subtitle={data.subtitle}
-                title={data.title}
-                className={styles.sectionHeader}
-            />
+            <Reveal>
+                <SectionHeader
+                    subtitle={data.subtitle}
+                    title={data.title}
+                    className={styles.sectionHeader}
+                />
+            </Reveal>
 
             <CourseList
                 courses={allCourses}

@@ -1,3 +1,4 @@
+import Reveal from "@/components/ui/reveal";
 import { VideoData } from "@/types/landing";
 import styles from "./index.module.scss";
 
@@ -11,14 +12,16 @@ export default function MobileVideo({ video }: MobileVideoProps) {
     return (
         <section id="video" className={styles.mobileVideoSection}>
             <span id="trang-chu" />
-            <div className={styles.videoWrapper}>
-                <iframe
-                    src={video.videoUrl}
-                    title="Video giới thiệu"
-                    allowFullScreen
-                    className={styles.player}
-                />
-            </div>
+            <Reveal>
+                <div className={styles.videoWrapper}>
+                    <iframe
+                        src={video.videoUrl}
+                        title="Video giới thiệu"
+                        allowFullScreen
+                        className={styles.player}
+                    />
+                </div>
+            </Reveal>
         </section>
     );
 }

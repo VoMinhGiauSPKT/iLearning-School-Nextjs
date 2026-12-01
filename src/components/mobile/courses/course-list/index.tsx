@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Reveal from "@/components/ui/reveal";
 import MobileCourseItem from "../course-item/index";
 import { CourseItem, CoursesSectionData } from "@/types/landing";
 import styles from "./index.module.scss";
@@ -27,12 +28,13 @@ export default function CourseList({
         <>
             <div className={styles.coursesList}>
                 {displayedCourses.map((course, index) => (
-                    <MobileCourseItem
-                        key={course.id}
-                        course={course}
-                        curriculum={curriculum}
-                        defaultOpen={index === 0}
-                    />
+                    <Reveal key={course.id} delay={index === 0 ? 80 : 0}>
+                        <MobileCourseItem
+                            course={course}
+                            curriculum={curriculum}
+                            defaultOpen={index === 0}
+                        />
+                    </Reveal>
                 ))}
             </div>
 

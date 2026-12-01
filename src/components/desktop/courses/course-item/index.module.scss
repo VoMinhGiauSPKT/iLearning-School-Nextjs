@@ -170,7 +170,7 @@
         text-decoration: none;
         border: none;
         cursor: pointer;
-        transition: all 0.2s ease;
+        transition: opacity 0.2s ease, transform 0.2s ease;
 
         @media (max-width: 960px) {
             margin-top: 1rem;

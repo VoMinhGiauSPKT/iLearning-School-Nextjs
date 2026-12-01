@@ -77,7 +77,16 @@ export function scrollToSectionContent(
         ) ||
         rootEl;
 
-    const titleTop = titleEl.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0);
+    let revealOffset = 0;
+    let current: HTMLElement | null = titleEl;
+    while (current) {
+        if (current.dataset.revealOffset) {
+            revealOffset += Number(current.dataset.revealOffset) || 0;
+        }
+        current = current.parentElement;
+    }
+
+    const titleTop = titleEl.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - revealOffset;
     const targetY = Math.max(0, Math.round(titleTop - headerHeight - buffer));
 
     smoothScrollTo(targetY, duration, callback);

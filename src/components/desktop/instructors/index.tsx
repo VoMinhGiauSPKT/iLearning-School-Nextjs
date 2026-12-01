@@ -1,5 +1,6 @@
 import { InstructorsSectionData } from "@/types/landing";
 import SectionHeader from "@/components/ui/section-header";
+import Reveal from "@/components/ui/reveal";
 import InstructorSlider from "./instructor-slider/index";
 import styles from "./index.module.scss";
 
@@ -13,9 +14,13 @@ export default function InstructorsSection({ data }: InstructorsSectionProps) {
     return (
         <section id="blog" className={styles.instructorsSection}>
             <div className={styles.container}>
-                <SectionHeader subtitle={data.subtitle} title={data.title} />
+                <Reveal>
+                    <SectionHeader subtitle={data.subtitle} title={data.title} />
+                </Reveal>
 
-                <InstructorSlider instructors={data.instructors} />
+                <Reveal delay={120}>
+                    <InstructorSlider instructors={data.instructors} />
+                </Reveal>
             </div>
         </section>
     );

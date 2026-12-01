@@ -1,3 +1,4 @@
+import Reveal from "@/components/ui/reveal";
 import { BannerData } from "@/types/landing";
 import styles from "./index.module.scss";
 
@@ -11,12 +12,14 @@ export default function BannerSection({ banner }: BannerSectionProps) {
     return (
         <section id="gioi-thieu" className={styles.bannerSection}>
             <div className={styles.container}>
-                <div className={styles.bannerCard}>
-                    <div className={styles.content}>
-                        <h2 className={styles.title}>{banner.title}</h2>
-                        <p className={styles.description}>{banner.description}</p>
+                <Reveal>
+                    <div className={styles.bannerCard}>
+                        <div className={styles.content}>
+                            <h2 className={styles.title}>{banner.title}</h2>
+                            <p className={styles.description}>{banner.description}</p>
+                        </div>
                     </div>
-                </div>
+                </Reveal>
             </div>
         </section>
     );

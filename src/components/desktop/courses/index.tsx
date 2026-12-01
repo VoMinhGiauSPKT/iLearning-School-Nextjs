@@ -1,4 +1,5 @@
 import SectionHeader from "@/components/ui/section-header";
+import Reveal from "@/components/ui/reveal";
 import CourseList from "./course-list";
 import { CoursesSectionData } from "@/types/landing";
 import styles from "./index.module.scss";
@@ -15,7 +16,9 @@ export default function CoursesSection({ data }: CoursesSectionProps) {
     return (
         <section id="khoahoc" className={styles.coursesSection}>
             <div className={styles.container}>
-                <SectionHeader subtitle={data.subtitle} title={data.title} />
+                <Reveal>
+                    <SectionHeader subtitle={data.subtitle} title={data.title} />
+                </Reveal>
 
                 <CourseList
                     courses={allCourses}

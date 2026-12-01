@@ -14,6 +14,15 @@ export const metadata: Metadata = {
   },
 };
 
+const PRELOAD_FONTS = [
+  "/fonts/SFProDisplay-Light.woff2",
+  "/fonts/SFProDisplay-Regular.woff2",
+  "/fonts/SFProDisplay-Medium.woff2",
+  "/fonts/SFProDisplay-Semibold.woff2",
+  "/fonts/SFProDisplay-Bold.woff2",
+  "/fonts/SFProDisplay-Heavy.woff2",
+];
+
 export default async function RootLayout({
   children,
 }: Readonly<{
@@ -26,6 +35,18 @@ export default async function RootLayout({
 
   return (
     <html lang="vi" translate="no" className="notranslate">
+      <head>
+        {PRELOAD_FONTS.map((href) => (
+          <link
+            key={href}
+            rel="preload"
+            href={href}
+            as="font"
+            type="font/woff2"
+            crossOrigin="anonymous"
+          />
+        ))}
+      </head>
       <body suppressHydrationWarning className="notranslate">
         <Header header={data.header} isMobile={isMobile} />
         {children}

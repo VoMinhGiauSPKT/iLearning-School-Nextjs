@@ -23,7 +23,7 @@ export function smoothScrollTo(targetY: number, duration: number = 650, callback
     const distance = targetY - startY;
 
     if (Math.abs(distance) < 2) {
-        window.scrollTo(0, targetY);
+        window.scrollTo({ top: targetY, behavior: "instant" });
         callback?.();
         return;
     }
@@ -40,13 +40,13 @@ export function smoothScrollTo(targetY: number, duration: number = 650, callback
         const progress = Math.min(timeElapsed / duration, 1);
         const ease = easeInOutCubic(progress);
 
-        window.scrollTo(0, Math.round(startY + distance * ease));
+        window.scrollTo({ top: startY + distance * ease, behavior: "instant" });
 
         if (timeElapsed < duration) {
             activeAnimationId = requestAnimationFrame(step);
         } else {
             activeAnimationId = null;
-            window.scrollTo(0, targetY);
+            window.scrollTo({ top: targetY, behavior: "instant" });
             callback?.();
         }
     };

@@ -48,40 +48,22 @@ export default function Reveal({ children, delay = 0, className = "" }: RevealPr
             };
         }
 
-        const reveal = () => {
-            if (!cancelled) setIsVisible(true);
-        };
-
         const observer = new IntersectionObserver(
             (entries) => {
                 const entry = entries[0];
                 if (entry && entry.isIntersecting) {
                     observer.disconnect();
-                    window.removeEventListener("scroll", onScrollCheck);
-                    reveal();
+                    if (!cancelled) setIsVisible(true);
                 }
             },
             { threshold: 0, rootMargin: "0px 0px -60px 0px" }
         );
 
-        const onScrollCheck = () => {
-            const currentRect = el.getBoundingClientRect();
-            const vh = window.innerHeight || document.documentElement.clientHeight;
-            const atPageBottom = vh + window.scrollY >= document.documentElement.scrollHeight - 24;
-            if (currentRect.top <= vh - 60 || (atPageBottom && currentRect.top < vh)) {
-                observer.disconnect();
-                window.removeEventListener("scroll", onScrollCheck);
-                reveal();
-            }
-        };
-
         observer.observe(el);
-        window.addEventListener("scroll", onScrollCheck, { passive: true });
 
         return () => {
             cancelled = true;
             observer.disconnect();
-            window.removeEventListener("scroll", onScrollCheck);
         };
     }, []);
 

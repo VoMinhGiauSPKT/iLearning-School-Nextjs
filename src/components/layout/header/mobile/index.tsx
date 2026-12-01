@@ -25,17 +25,18 @@ export default function MobileHeader({ header }: MobileHeaderProps) {
     };
 
     const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+        const wasMenuOpen = isMenuOpen;
         closeMenu();
         e.preventDefault();
         e.stopPropagation();
 
-        if (href === "/" || href === "#trang-chu") {
-            smoothScrollTo(0, 650, () => {
-                window.history.pushState(null, "", "/");
-            });
-        } else if (href.startsWith("#")) {
-            const targetId = href.replace("#", "");
-            setTimeout(() => {
+        const runScroll = () => {
+            if (href === "/" || href === "#trang-chu") {
+                smoothScrollTo(0, 650, () => {
+                    window.history.pushState(null, "", "/");
+                });
+            } else if (href.startsWith("#")) {
+                const targetId = href.replace("#", "");
                 const element = document.getElementById(targetId);
                 if (element) {
                     const containerEl = document.querySelector(`.${styles.container}`);
@@ -44,7 +45,15 @@ export default function MobileHeader({ header }: MobileHeaderProps) {
                         window.history.pushState(null, "", href);
                     });
                 }
-            }, 50);
+            }
+        };
+
+        if (wasMenuOpen) {
+            requestAnimationFrame(() => {
+                requestAnimationFrame(runScroll);
+            });
+        } else {
+            runScroll();
         }
     };
 
